@@ -4,7 +4,7 @@ import { DestinationCard } from "@/src/components/ui/card-21";
 
 interface PortalLandingPageProps {
   onSelectIQ: () => void;
-  onSelectDrive: () => void;
+  onSelectDrive?: () => void;
   onNavigate?: (path: string) => void;
 }
 
@@ -96,12 +96,8 @@ export default function PortalLandingPage({
               tagline="Find what moves you."
               description="Discover cars, trucks and SUVs from our dealership partners and find the right vehicle for your lifestyle."
               ctaLabel="Find Your Vehicle"
-              href="/drive"
+              href="https://drive.carmatrix.online"
               themeColor="222 48% 18%"
-              onCardClick={(e) => {
-                e.preventDefault();
-                onSelectDrive();
-              }}
             />
           </motion.div>
         </div>
