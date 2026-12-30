@@ -43,7 +43,9 @@ import DealerDirectoryPage from './DealerDirectoryPage';
 import DealerProfilePage from './DealerProfilePage';
 import RankingsPage from './RankingsPage';
 import TerminalTour from './components/tour/TerminalTour';
+import PortalLandingPage from './PortalLandingPage';
 import CarMatrixLanding from './CarMatrixLanding';
+import SearchPage from './SearchPage';
 import GuidedEvaluator from './GuidedEvaluator';
 
 const NavBar = ({ 
@@ -872,8 +874,10 @@ const Footer = ({ onNavigate }: { onNavigate: (path: any) => void }) => (
 );
 
 const getInitialPath = (): string => {
-  if (typeof window === 'undefined') return 'landing';
+  if (typeof window === 'undefined') return 'portal';
   const path = window.location.pathname.toLowerCase();
+  if (path === '/iq') return 'landing';
+  if (path === '/drive' || path === '/search') return 'drive';
   if (path === '/terminal') return 'terminal';
   if (path === '/guided-evaluator' || path === '/guided_evaluator' || path === '/evaluator') return 'guided_evaluator';
   if (path === '/rankings') return 'rankings';
@@ -892,8 +896,8 @@ const getInitialPath = (): string => {
   if (path === '/faq') return 'faq';
   if (path === '/contact') return 'contact';
   if (path === '/influencers') return 'influencers';
-  // Root index '/' or unmapped route defaults to the new landing page
-  return 'landing';
+  // Root index '/' or unmapped route defaults to the two-card portal page
+  return 'portal';
 };
 
 export default function App() {
@@ -1022,7 +1026,9 @@ export default function App() {
       else if (path === 'dealer_directory' || path === 'dealers') targetUrl = '/dealers';
       else if (path === 'market_pulse') targetUrl = '/market-pulse';
       else if (path === 'gear') targetUrl = '/gear';
-      else if (path === 'landing') targetUrl = '/';
+      else if (path === 'portal') targetUrl = '/';
+      else if (path === 'landing') targetUrl = '/iq';
+      else if (path === 'drive') targetUrl = '/drive';
       else if (path === 'home') targetUrl = '/terminal';
       else targetUrl = `/${path}`;
 
@@ -1034,7 +1040,31 @@ export default function App() {
     }
   };
 
-  // Render Root Landing View
+  // Render Front Portal Gateway View (CarMatrix IQ vs CarMatrix Drive)
+  if (currentPath === 'portal') {
+    return (
+      <div className="font-poppins text-slate-900 min-h-screen relative flex flex-col bg-[#F4F7FA]">
+        <PortalLandingPage
+          onSelectIQ={() => navigateTo('landing')}
+          onSelectDrive={() => navigateTo('drive')}
+          onNavigate={navigateTo}
+        />
+        <CookieConsentBanner onNavigate={navigateTo} />
+      </div>
+    );
+  }
+
+  // Render CarMatrix Drive Inventory Search View
+  if (currentPath === 'drive') {
+    return (
+      <div className="font-poppins text-slate-900 min-h-screen relative flex flex-col bg-[#DDE3EA]">
+        <SearchPage onClose={() => navigateTo('portal')} />
+        <CookieConsentBanner onNavigate={navigateTo} />
+      </div>
+    );
+  }
+
+  // Render CarMatrix IQ Landing View
   if (currentPath === 'landing') {
     return (
       <div className="font-poppins text-slate-100 min-h-screen relative flex flex-col bg-[#070b14]">

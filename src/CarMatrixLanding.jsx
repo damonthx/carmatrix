@@ -98,14 +98,19 @@ export default function CarMatrixLanding({
       {/* Top Utility Bar (Logo & Quick Nav links) */}
       <header className="relative z-20 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 flex items-center justify-between text-xs text-slate-400">
         {/* Main Logo in Upper-Left Corner */}
-        <div className="flex items-center">
+        <button
+          type="button"
+          onClick={() => onNavigate && onNavigate('portal')}
+          className="flex items-center cursor-pointer"
+          aria-label="Return to CarMatrix Portal"
+        >
           <img 
             src="https://res.cloudinary.com/yrhldsmj/image/upload/v1791661870/Logo-white-500_m3yxou.png" 
             alt="CarMatrix Logo" 
             className="w-[185px] sm:w-[225px] md:w-[245px] h-auto object-contain transition-opacity hover:opacity-90"
             referrerPolicy="no-referrer"
           />
-        </div>
+        </button>
 
         <div className="flex items-center gap-3 sm:gap-5">
           {onNavigate && (
