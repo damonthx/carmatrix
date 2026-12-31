@@ -94,7 +94,7 @@ export default function PortalLandingPage({
               tagline="Find what moves you."
               description="Discover cars, trucks and SUVs from our dealership partners and find the right vehicle for your lifestyle."
               ctaLabel="Find Your Vehicle"
-              href="https://www.drive.carmatrix.online/"
+              href="https://drive.carmatrix.online/"
               themeColor="222 48% 18%"
             />
           </motion.div>
