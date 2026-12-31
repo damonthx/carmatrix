@@ -63,7 +63,7 @@ export default function PortalLandingPage({
             className="w-full max-w-[380px] h-[490px] sm:h-[520px]"
           >
             <DestinationCard
-              imageUrl="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=85"
+              imageUrl="/images/carmatrix-iq-imac-card.jpg"
               location="CarMatrix IQ"
               logoUrl={IQ_LOGO_URL}
               logoAlt="CarMatrix IQ"
