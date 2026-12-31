@@ -10,9 +10,9 @@ interface PortalLandingPageProps {
 const MASTER_LOGO_URL =
   "https://res.cloudinary.com/yrhldsmj/image/upload/v1798670730/Logo-CarMatrix-Black_j3zwzp.png";
 const IQ_LOGO_URL =
-  "https://res.cloudinary.com/yrhldsmj/image/upload/v1798670676/Logo-CarMatrix-IQ-black_yxbyfk.png";
+  "https://res.cloudinary.com/yrhldsmj/image/upload/v1798731514/Logo-CarMatrix-IQ-black_wir1wf.png";
 const DRIVE_LOGO_URL =
-  "https://res.cloudinary.com/yrhldsmj/image/upload/v1798729640/Logo-CarMatrix-Drive-black_uwfeta.png";
+  "https://res.cloudinary.com/yrhldsmj/image/upload/v1798732575/Logo-CarMatrix-Drive-black_imqkpe.png";
 
 export default function PortalLandingPage({
   onSelectIQ,
