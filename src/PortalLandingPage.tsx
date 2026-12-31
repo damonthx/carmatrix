@@ -4,7 +4,6 @@ import { DestinationCard } from "@/src/components/ui/card-21";
 
 interface PortalLandingPageProps {
   onSelectIQ: () => void;
-  onSelectDrive?: () => void;
   onNavigate?: (path: string) => void;
 }
 
@@ -13,11 +12,10 @@ const MASTER_LOGO_URL =
 const IQ_LOGO_URL =
   "https://res.cloudinary.com/yrhldsmj/image/upload/v1798670676/Logo-CarMatrix-IQ-black_yxbyfk.png";
 const DRIVE_LOGO_URL =
-  "https://res.cloudinary.com/yrhldsmj/image/upload/v1798647680/Logo-CarMatrix-Drive-black_u6w1to.png";
+  "https://res.cloudinary.com/yrhldsmj/image/upload/v1798729640/Logo-CarMatrix-Drive-black_uwfeta.png";
 
 export default function PortalLandingPage({
   onSelectIQ,
-  onSelectDrive,
   onNavigate,
 }: PortalLandingPageProps) {
   return (

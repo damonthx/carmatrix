@@ -43,9 +43,10 @@ import DealerDirectoryPage from './DealerDirectoryPage';
 import DealerProfilePage from './DealerProfilePage';
 import RankingsPage from './RankingsPage';
 import TerminalTour from './components/tour/TerminalTour';
+import CarMatrixIQDashboard from './components/iq/CarMatrixIQDashboard';
+import InteriorPageShell from './components/iq/InteriorPageShell';
 import PortalLandingPage from './PortalLandingPage';
 import CarMatrixLanding from './CarMatrixLanding';
-import SearchPage from './SearchPage';
 import GuidedEvaluator from './GuidedEvaluator';
 
 const NavBar = ({ 
@@ -158,28 +159,28 @@ const NavBar = ({
               onClick={() => { setMobileMenuOpen(false); onHomeClick(); }}
             >
               <img 
-                src="https://res.cloudinary.com/yrhldsmj/image/upload/v1791661870/Logo-white-500_m3yxou.png" 
-                alt="CarMatrix Logo" 
-                className="w-[180px] sm:w-[210px] h-auto object-contain transition-opacity group-hover:opacity-90"
+                src="https://res.cloudinary.com/yrhldsmj/image/upload/v1798731515/Logo-CarMatrix-IQ-white_j3ldik.png" 
+                alt="CarMatrix IQ Logo" 
+                className="w-[150px] xl:w-[175px] h-auto object-contain transition-opacity group-hover:opacity-90"
                 referrerPolicy="no-referrer"
               />
             </div>
             
             {/* Center Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-1 xl:gap-2 text-xs font-medium font-poppins">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 text-[11.5px] font-medium font-poppins min-w-0 overflow-x-auto">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 return (
                   <button
                     key={item.id}
                     onClick={(e) => { e.preventDefault(); item.onClick(); }}
-                    className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
+                    className={`px-2 xl:px-2.5 py-1.5 rounded-full flex items-center gap-1 whitespace-nowrap transition-all cursor-pointer ${
                       item.isActive
                         ? 'text-white bg-white/[0.12] border border-white/20 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.2)]'
                         : 'text-slate-300 hover:text-white hover:bg-white/[0.06] border border-transparent'
                     }`}
                   >
-                    <Icon size={13} className={item.isActive ? 'text-[#29abe2]' : 'text-slate-400'} />
+                    <Icon size={13} className={item.isActive ? 'text-[#00a2ff]' : 'text-slate-400'} />
                     <span>{item.label}</span>
                     {item.badge && (
                       <span className="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
@@ -192,13 +193,13 @@ const NavBar = ({
             </nav>
 
             {/* Right Action: Quick Tour & CTA */}
-            <div className="hidden lg:flex items-center gap-2.5">
+            <div className="hidden lg:flex items-center gap-2 shrink-0">
               <button 
                 onClick={(e) => { e.preventDefault(); onStartTour?.(); }} 
-                className="text-xs px-3 py-1.5 rounded-full border border-white/10 text-slate-300 bg-white/[0.04] hover:bg-white/[0.08] hover:text-white hover:border-white/20 transition-all flex items-center gap-1.5 font-medium whitespace-nowrap cursor-pointer"
+                className="text-[11.5px] px-2.5 py-1.5 rounded-full border border-white/10 text-slate-300 bg-white/[0.04] hover:bg-white/[0.08] hover:text-white hover:border-white/20 transition-all flex items-center gap-1.5 font-medium whitespace-nowrap cursor-pointer"
                 title="Interactive Terminal Tour"
               >
-                <HelpCircle className="w-3.5 h-3.5 text-[#29abe2]" />
+                <HelpCircle className="w-3.5 h-3.5 text-[#00a2ff]" />
                 <span>Quick Tour</span>
               </button>
 
@@ -767,8 +768,8 @@ const Footer = ({ onNavigate }: { onNavigate: (path: any) => void }) => (
         <div className="col-span-1 sm:col-span-2 space-y-3">
           <div className="flex items-center">
             <img 
-              src="https://res.cloudinary.com/yrhldsmj/image/upload/v1791661870/Logo-white-500_m3yxou.png" 
-              alt="CarMatrix Logo" 
+              src="https://res.cloudinary.com/yrhldsmj/image/upload/v1798731515/Logo-CarMatrix-IQ-white_j3ldik.png" 
+              alt="CarMatrix IQ Logo" 
               className="w-[195px] sm:w-[215px] h-auto object-contain transition-all hover:opacity-90"
               referrerPolicy="no-referrer"
             />
@@ -1046,19 +1047,8 @@ export default function App() {
       <div className="font-poppins text-slate-900 min-h-screen relative flex flex-col bg-[#F4F7FA]">
         <PortalLandingPage
           onSelectIQ={() => navigateTo('landing')}
-          onSelectDrive={() => navigateTo('drive')}
           onNavigate={navigateTo}
         />
-        <CookieConsentBanner onNavigate={navigateTo} />
-      </div>
-    );
-  }
-
-  // Render CarMatrix Drive Inventory Search View
-  if (currentPath === 'drive') {
-    return (
-      <div className="font-poppins text-slate-900 min-h-screen relative flex flex-col bg-[#DDE3EA]">
-        <SearchPage onClose={() => navigateTo('portal')} />
         <CookieConsentBanner onNavigate={navigateTo} />
       </div>
     );
@@ -1109,88 +1099,112 @@ export default function App() {
         onStartTour={handleStartTour}
       />
       
-      <div className="flex-1">
-        {currentPath === 'rankings' ? (
-          <RankingsPage
-            onBackToHome={() => navigateTo('home')}
-            onSearchInventory={(make, model) => {
-              navigateTo('home');
-              scrollToTool('valuation-estimator');
-            }}
-          />
-        ) : currentPath === 'dealer_profile' ? (
-          <DealerProfilePage 
-            slug={selectedDealerSlug}
-            onBack={() => navigateTo('dealer_directory')}
-            onAuditQuote={(dealerName) => {
-              navigateTo('home');
-              scrollToTool('quote-auditor');
-            }}
-          />
-        ) : currentPath === 'dealer_directory' || currentPath === 'dealers' ? (
-          <DealerDirectoryPage 
-            onBackToHome={() => navigateTo('home')} 
-            onNavigateToProfile={(slug) => {
-              setSelectedDealerSlug(slug);
-              navigateTo('dealer_profile');
-            }}
-            onAuditQuote={(dealerName) => {
-              navigateTo('home');
-              scrollToTool('quote-auditor');
-            }}
-          />
-        ) : currentPath === 'market_pulse' ? (
-          <MarketPulsePage onBack={() => navigateTo('home')} />
-        ) : currentPath === 'gear' ? (
-          <GearGuidePage onNavigate={navigateTo} />
-        ) : currentPath === 'finance' ? (
-          <FinancePage />
-        ) : currentPath === 'affiliate_disclosure' || currentPath === 'legal' ? (
-          <LegalCompliancePage initialTab="affiliate" onBack={() => navigateTo('home')} />
-        ) : currentPath === 'privacy' ? (
-          <LegalCompliancePage initialTab="privacy" onBack={() => navigateTo('home')} />
-        ) : currentPath === 'terms' ? (
-          <LegalCompliancePage initialTab="terms" onBack={() => navigateTo('home')} />
-        ) : currentPath === 'vision' ? (
-          <VisionPage />
-        ) : currentPath === 'team' ? (
-          <TeamPage />
-        ) : currentPath === 'press' ? (
-          <PressPage />
-        ) : currentPath === 'pr' ? (
-          <PublicRelationsPage />
-        ) : currentPath === 'faq' ? (
-          <FAQPage onNavigate={navigateTo} />
-        ) : currentPath === 'contact' ? (
-          <ContactPage />
-        ) : currentPath === 'influencers' ? (
-          <InfluencersPage />
+      <div className="flex-1 flex flex-col">
+        {currentPath !== 'terminal' && currentPath !== 'home' ? (
+          <InteriorPageShell currentPath={currentPath} onNavigate={navigateTo}>
+            {currentPath === 'rankings' ? (
+              <RankingsPage
+                onBackToHome={() => navigateTo('home')}
+                onSearchInventory={(make, model) => {
+                  navigateTo('home');
+                  scrollToTool('valuation-estimator');
+                }}
+              />
+            ) : currentPath === 'dealer_profile' ? (
+              <DealerProfilePage 
+                slug={selectedDealerSlug}
+                onBack={() => navigateTo('dealer_directory')}
+                onAuditQuote={(dealerName) => {
+                  navigateTo('home');
+                  scrollToTool('quote-auditor');
+                }}
+              />
+            ) : currentPath === 'dealer_directory' || currentPath === 'dealers' ? (
+              <DealerDirectoryPage 
+                onBackToHome={() => navigateTo('home')} 
+                onNavigateToProfile={(slug) => {
+                  setSelectedDealerSlug(slug);
+                  navigateTo('dealer_profile');
+                }}
+                onAuditQuote={(dealerName) => {
+                  navigateTo('home');
+                  scrollToTool('quote-auditor');
+                }}
+              />
+            ) : currentPath === 'market_pulse' ? (
+              <MarketPulsePage onBack={() => navigateTo('home')} />
+            ) : currentPath === 'gear' ? (
+              <GearGuidePage onNavigate={navigateTo} />
+            ) : currentPath === 'finance' ? (
+              <FinancePage />
+            ) : currentPath === 'affiliate_disclosure' || currentPath === 'legal' ? (
+              <LegalCompliancePage initialTab="affiliate" onBack={() => navigateTo('home')} />
+            ) : currentPath === 'privacy' ? (
+              <LegalCompliancePage initialTab="privacy" onBack={() => navigateTo('home')} />
+            ) : currentPath === 'terms' ? (
+              <LegalCompliancePage initialTab="terms" onBack={() => navigateTo('home')} />
+            ) : currentPath === 'vision' ? (
+              <VisionPage />
+            ) : currentPath === 'team' ? (
+              <TeamPage />
+            ) : currentPath === 'press' ? (
+              <PressPage />
+            ) : currentPath === 'pr' ? (
+              <PublicRelationsPage />
+            ) : currentPath === 'faq' ? (
+              <FAQPage onNavigate={navigateTo} />
+            ) : currentPath === 'contact' ? (
+              <ContactPage />
+            ) : currentPath === 'influencers' ? (
+              <InfluencersPage />
+            ) : null}
+          </InteriorPageShell>
         ) : (
           <>
-            <ToolkitHeroHeader 
-              activeFilter={activeToolkitFilter} 
+            <CarMatrixIQDashboard
+              activeFilter={activeToolkitFilter}
               setActiveFilter={setActiveToolkitFilter}
+              openTools={openTools}
               onScrollToTool={scrollToTool}
+              onExpandAll={() => {
+                const allIds = [...sector1Tools, ...sector2Tools, ...sector3Tools];
+                setOpenTools(prev => {
+                  const next = { ...prev };
+                  allIds.forEach(id => { next[id] = true; });
+                  return next;
+                });
+              }}
+              onCollapseAll={() => setOpenTools({})}
+              onNavigate={navigateTo}
+              onStartTour={handleStartTour}
             />
           
-            <main className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+            <main className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
               
-              <div className="space-y-16">
+              <div className="space-y-14">
                 
                 {/* =========================================================================
                     SECTOR 01: PRE-LOT RECON
                     (VIN Decoder, 5-Year Ownership, Live Market Valuation)
                     ========================================================================= */}
                 {(activeToolkitFilter === 'all' || activeToolkitFilter === 'recon' || activeToolkitFilter === 'pros-cons' || activeToolkitFilter === 'vin' || activeToolkitFilter === 'tco' || activeToolkitFilter === 'valuation' || activeToolkitFilter === 'inspection' || activeToolkitFilter === 'dossier') && (
-                  <section className="space-y-8 relative">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight font-poppins">
-                        Pre-Lot Recon
-                      </h1>
+                  <section className="space-y-6 relative">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b-2 border-[#00a2ff]/30">
+                      <div className="flex items-center gap-3">
+                        <span className="h-7 w-1.5 rounded-full bg-[#00a2ff] shadow-[0_0_12px_rgba(0,162,255,0.5)]" />
+                        <div>
+                          <span className="block text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#00a2ff]">
+                            Sector 01 · Intel &amp; Verification
+                          </span>
+                          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight font-poppins">
+                            Pre-Lot Recon
+                          </h2>
+                        </div>
+                      </div>
                       <button
                         type="button"
                         onClick={() => toggleSector(sector1Tools)}
-                        className="self-start sm:self-auto flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white/70 hover:bg-white/90 border border-slate-300/80 shadow-xs cursor-pointer transition-colors"
+                        className="self-start sm:self-auto flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-[#0284c7] hover:text-white bg-[#00a2ff]/10 hover:bg-[#00a2ff] border border-[#00a2ff]/30 shadow-xs cursor-pointer transition-colors"
                       >
                         <ChevronDown size={14} className={`transition-transform duration-200 ${isSectorExpanded(sector1Tools) ? 'rotate-180' : ''}`} />
                         <span>{isSectorExpanded(sector1Tools) ? 'Collapse Sector' : 'Expand Sector'}</span>
@@ -1270,15 +1284,23 @@ export default function App() {
                     (Auto Loan Calculator, Lease vs. Buy, Negative Equity Check)
                     ========================================================================= */}
                 {(activeToolkitFilter === 'all' || activeToolkitFilter === 'finance' || activeToolkitFilter === 'loan' || activeToolkitFilter === 'lease' || activeToolkitFilter === 'depreciation') && (
-                  <section className="space-y-8 relative">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight font-poppins">
-                        Finance Trap Detectors
-                      </h1>
+                  <section className="space-y-6 relative">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b-2 border-amber-500/35">
+                      <div className="flex items-center gap-3">
+                        <span className="h-7 w-1.5 rounded-full bg-amber-500 shadow-[0_0_12px_rgba(245,158,11,0.5)]" />
+                        <div>
+                          <span className="block text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-amber-600">
+                            Sector 02 · Finance Guard
+                          </span>
+                          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight font-poppins">
+                            Finance Trap Detectors
+                          </h2>
+                        </div>
+                      </div>
                       <button
                         type="button"
                         onClick={() => toggleSector(sector2Tools)}
-                        className="self-start sm:self-auto flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white/70 hover:bg-white/90 border border-slate-300/80 shadow-xs cursor-pointer transition-colors"
+                        className="self-start sm:self-auto flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-amber-700 hover:text-white bg-amber-500/12 hover:bg-amber-500 border border-amber-500/35 shadow-xs cursor-pointer transition-colors"
                       >
                         <ChevronDown size={14} className={`transition-transform duration-200 ${isSectorExpanded(sector2Tools) ? 'rotate-180' : ''}`} />
                         <span>{isSectorExpanded(sector2Tools) ? 'Collapse Sector' : 'Expand Sector'}</span>
@@ -1320,15 +1342,23 @@ export default function App() {
                     (OTD Calculator, Automotive Knowledge Engine, 50-State Doc Fee Guide)
                     ========================================================================= */}
                 {(activeToolkitFilter === 'all' || activeToolkitFilter === 'closing' || activeToolkitFilter === 'quote' || activeToolkitFilter === 'ai' || activeToolkitFilter === 'state-fees' || activeToolkitFilter === 'ev' || activeToolkitFilter === 'market') && (
-                  <section className="space-y-8 relative">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight font-poppins">
-                        The Closing Table
-                      </h1>
+                  <section className="space-y-6 relative">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b-2 border-emerald-500/35">
+                      <div className="flex items-center gap-3">
+                        <span className="h-7 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.5)]" />
+                        <div>
+                          <span className="block text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-emerald-600">
+                            Sector 03 · Add-On Defense
+                          </span>
+                          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight font-poppins">
+                            The Closing Table
+                          </h2>
+                        </div>
+                      </div>
                       <button
                         type="button"
                         onClick={() => toggleSector(sector3Tools)}
-                        className="self-start sm:self-auto flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white/70 hover:bg-white/90 border border-slate-300/80 shadow-xs cursor-pointer transition-colors"
+                        className="self-start sm:self-auto flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-700 hover:text-white bg-emerald-500/12 hover:bg-emerald-500 border border-emerald-500/35 shadow-xs cursor-pointer transition-colors"
                       >
                         <ChevronDown size={14} className={`transition-transform duration-200 ${isSectorExpanded(sector3Tools) ? 'rotate-180' : ''}`} />
                         <span>{isSectorExpanded(sector3Tools) ? 'Collapse Sector' : 'Expand Sector'}</span>

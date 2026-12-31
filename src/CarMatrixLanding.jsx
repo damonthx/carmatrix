@@ -105,8 +105,8 @@ export default function CarMatrixLanding({
           aria-label="Return to CarMatrix Portal"
         >
           <img 
-            src="https://res.cloudinary.com/yrhldsmj/image/upload/v1791661870/Logo-white-500_m3yxou.png" 
-            alt="CarMatrix Logo" 
+            src="https://res.cloudinary.com/yrhldsmj/image/upload/v1798731515/Logo-CarMatrix-IQ-white_j3ldik.png" 
+            alt="CarMatrix IQ Logo" 
             className="w-[185px] sm:w-[225px] md:w-[245px] h-auto object-contain transition-opacity hover:opacity-90"
             referrerPolicy="no-referrer"
           />
