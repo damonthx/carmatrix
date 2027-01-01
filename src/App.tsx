@@ -1057,12 +1057,13 @@ export default function App() {
   // Render CarMatrix IQ Landing View
   if (currentPath === 'landing') {
     return (
-      <div className="font-poppins text-slate-100 min-h-screen relative flex flex-col bg-[#070b14]">
+      <div className="font-poppins text-slate-100 min-h-screen relative flex flex-col bg-[#222222]">
         <CarMatrixLanding 
           onAccessTerminal={() => navigateTo('terminal')}
           onOpenGuidedEvaluator={() => navigateTo('guided_evaluator')}
           onNavigate={navigateTo}
         />
+        <Footer onNavigate={navigateTo} />
         <CookieConsentBanner onNavigate={navigateTo} />
       </div>
     );
